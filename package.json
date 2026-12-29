@@ -1,0 +1,22 @@
+{
+  "name": "gft-research-csv-import",
+  "version": "0.1.0",
+  "private": true,
+  "description": "R9 CSV import test: how common tools read CSV files with their default settings (13). Synthetic files built to probe readers; not practice data.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "corpus:generate": "node corpus/generate.mjs",
+    "corpus:verify": "node corpus/generate.mjs --verify",
+    "bench": "node harness/run.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "iconv-lite": "0.7.3",
+    "papaparse": "5.7.2"
+  }
+}

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this data set or its code, please cite it as below."
+type: dataset
+title: "CSV import test: how common CSV readers handle encodings, delimiters and quoting"
+abstract: "R9 CSV import test: how common tools read CSV files with their default settings. Synthetic files built to probe readers; not practice data."
+version: "1.0.0"
+authors:
+  - given-names: Will
+    family-names: Henschell
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/whenschell/csv-import-test"
+url: "https://greatestfiletools.com/research/csv-import-test/"
+keywords:
+  - CSV
+  - encoding
+  - delimiter
+  - pandas
+  - polars
+  - DuckDB
+  - readr

@@ -1,0 +1,6 @@
+node_modules/
+.venv/
+__pycache__/
+# Generated corpus and run output. Publishable runs are copied into results/<version>/ by hand
+# after the protocol is approved (13 Task 9); development runs never are.
+out/

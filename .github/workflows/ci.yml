@@ -1,0 +1,40 @@
+# CI: unit tests, the corpus and results checksums, and one smoke run of the readers on Ubuntu.
+# Runs on push and tag only: no pull_request, schedule or manual triggers. Publishable runs are separate.
+# gft-csv (Greatest File Tools' CSV core) is not in this repository, so the smoke run records it under not_run.
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    name: research (CSV import test)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: R with readr and jsonlite (Ubuntu packages)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core r-cran-readr r-cran-jsonlite
+      - name: Install (Node packages from the lockfile; Python readers from requirements.txt)
+        run: |
+          npm ci --no-audit --no-fund
+          python -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+      - name: Unit tests, corpus checksums, results checksums
+        run: |
+          npm test
+          npm run corpus:verify
+          (cd results/1.0.0 && sha256sum -c SHA256SUMS)
+      - name: Smoke run (112 cases, never publishable)
+        run: npm run bench -- --out out/smoke --subset smoke --repeats 2
